@@ -1,0 +1,114 @@
+{
+  "registry": [
+    {
+      "name": "RetailIQPurchase",
+      "versions": [
+        {
+          "version": 2,
+          "status": "READY",
+          "run_id": "26c58a2fc5b34fadaa76fe6c970396b6"
+        },
+        {
+          "version": 1,
+          "status": "READY",
+          "run_id": "c9cb5ab131504717bc3e76f28fb26f86"
+        }
+      ],
+      "aliases": {
+        "champion": 1,
+        "challenger": 2,
+        "canary": 1
+      }
+    },
+    {
+      "name": "RetailIQSpend",
+      "versions": [
+        {
+          "version": 1,
+          "status": "READY",
+          "run_id": "d6776e90e4c5454e82550b8c8da59c95"
+        }
+      ],
+      "aliases": {
+        "champion": 1
+      }
+    }
+  ],
+  "runs": [
+    {
+      "experiment": "retailiq-learning-to-rank",
+      "run_id": "083a51e719b248a391849586816617d2",
+      "status": "FINISHED",
+      "metrics": {
+        "val_recall_at_10": 0.1780768998031886,
+        "val_ndcg_at_10": 0.3413770016141801,
+        "val_candidate_recall": 0.3050461660485119,
+        "val_evaluated_customers": 814.0
+      },
+      "params": {
+        "train_dates": "2011-02,2011-03",
+        "valid_date": "2011-05",
+        "features": "6"
+      }
+    },
+    {
+      "experiment": "retailiq-replay",
+      "run_id": "26c58a2fc5b34fadaa76fe6c970396b6",
+      "status": "FINISHED",
+      "metrics": {
+        "gate_pr_auc": 0.6131554275391772,
+        "gate_roc_auc": 0.7180084986103495,
+        "gate_brier": 0.19361491795703253
+      },
+      "params": {
+        "trigger": "True",
+        "policy": "PR-AUC +.005 and Brier <= champion+.01",
+        "decision": "retain_champion"
+      }
+    },
+    {
+      "experiment": "retailiq-point-in-time",
+      "run_id": "d6776e90e4c5454e82550b8c8da59c95",
+      "status": "FINISHED",
+      "metrics": {
+        "val_mae": 155.45029470659887,
+        "val_rmse": 849.8203367646605
+      },
+      "params": {}
+    },
+    {
+      "experiment": "retailiq-point-in-time",
+      "run_id": "c9cb5ab131504717bc3e76f28fb26f86",
+      "status": "FINISHED",
+      "metrics": {
+        "val_pr_auc": 0.5980077761551197,
+        "val_roc_auc": 0.7493010996958683,
+        "val_brier": 0.1608045495127323,
+        "fit_seconds": 26.97403305699993
+      },
+      "params": {
+        "model": "lightgbm",
+        "horizon": "30",
+        "features": "14",
+        "seed": "42"
+      }
+    },
+    {
+      "experiment": "retailiq-point-in-time",
+      "run_id": "9feb1fe8591f4f1c8d73555f0868d228",
+      "status": "FINISHED",
+      "metrics": {
+        "val_pr_auc": 0.5749993574286698,
+        "val_roc_auc": 0.738950034616621,
+        "val_brier": 0.165353306513416,
+        "fit_seconds": 1.6914319180000348
+      },
+      "params": {
+        "model": "logistic",
+        "horizon": "30",
+        "features": "14",
+        "seed": "42"
+      }
+    }
+  ]
+}

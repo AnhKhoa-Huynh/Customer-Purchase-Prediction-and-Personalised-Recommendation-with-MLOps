@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "mode": "jsdom execution of real dashboard JavaScript (not visual browser or human test)",
+  "budget_change_verified": true,
+  "all_chart_assets_exist": [
+    "figures/explainability.png",
+    "figures/propensity.png",
+    "figures/recommendation.png",
+    "figures/spend.png",
+    "figures/campaigns.png",
+    "figures/drift.png"
+  ],
+  "no_script_errors": true
+}

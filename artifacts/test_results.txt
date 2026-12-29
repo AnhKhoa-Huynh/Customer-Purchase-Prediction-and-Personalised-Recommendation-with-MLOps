@@ -1,0 +1,2 @@
+Verified local pytest run: 17 passed, 1 warning in 20.96s
+Tests included actual trained inference and recommendation batch. One upstream FastAPI/Starlette TestClient deprecation warning.

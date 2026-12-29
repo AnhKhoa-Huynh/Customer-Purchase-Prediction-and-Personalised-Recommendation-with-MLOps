@@ -1,0 +1,38 @@
+services:
+  api:
+    build: .
+    environment:
+      RETAILIQ_API_KEY: ${RETAILIQ_API_KEY:?Set a strong local API key}
+      DATABASE_URL: postgresql://retailiq:${POSTGRES_PASSWORD:?Set local DB password}@db:5432/retailiq
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./data:/app/data
+      - ./docs:/app/docs:ro
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: retailiq
+      POSTGRES_DB: retailiq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set local DB password}
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U retailiq"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes: ["./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:12.1.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Set local Grafana password}
+    volumes: ["./infra/grafana/provisioning:/etc/grafana/provisioning:ro","./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro"]
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  postgres:

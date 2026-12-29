@@ -1,0 +1,18 @@
+{
+  "raw_rows": 1067371,
+  "missing_customer_rows": 243007,
+  "invalid_rows": 243007,
+  "exact_duplicates_removed": 26479,
+  "clean_rows": 797885,
+  "returns": 18390,
+  "zero_price_rows": 70,
+  "customers": 5942,
+  "products": 4646,
+  "first_ts": "2009-12-01 07:45:00",
+  "last_ts": "2011-12-09 12:50:00",
+  "dataset": "UCI Online Retail II",
+  "url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "license": "CC BY 4.0",
+  "citation": "Chen, D. (2012). Online Retail II. DOI: 10.24432/C5CG6D"
+}

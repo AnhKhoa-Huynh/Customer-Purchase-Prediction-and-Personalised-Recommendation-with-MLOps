@@ -1,0 +1,75 @@
+{
+  "2011-05-01": {
+    "popularity": {
+      "recall_at_10": 0.05508634126828116,
+      "ndcg_at_10": 0.13427314749416167,
+      "candidate_recall": 0.3050461660485119,
+      "evaluated_customers": 814
+    },
+    "collaborative": {
+      "recall_at_10": 0.10163641034943292,
+      "ndcg_at_10": 0.1892895775391277,
+      "candidate_recall": 0.3050461660485119,
+      "evaluated_customers": 814
+    },
+    "learning_to_rank": {
+      "recall_at_10": 0.1780768998031886,
+      "ndcg_at_10": 0.3413770016141801,
+      "candidate_recall": 0.3050461660485119,
+      "evaluated_customers": 814
+    },
+    "cold_start_popularity": {
+      "customers": 212,
+      "recall_at_10": 0.05324769706112688
+    }
+  },
+  "2011-08-01": {
+    "popularity": {
+      "recall_at_10": 0.06258408044053412,
+      "ndcg_at_10": 0.14306627595956006,
+      "candidate_recall": 0.35440055859930075,
+      "evaluated_customers": 717
+    },
+    "collaborative": {
+      "recall_at_10": 0.1340862826138391,
+      "ndcg_at_10": 0.24817268209737678,
+      "candidate_recall": 0.35440055859930075,
+      "evaluated_customers": 717
+    },
+    "learning_to_rank": {
+      "recall_at_10": 0.2081253508799938,
+      "ndcg_at_10": 0.3847142487302978,
+      "candidate_recall": 0.35440055859930075,
+      "evaluated_customers": 717
+    },
+    "cold_start_popularity": {
+      "customers": 196,
+      "recall_at_10": 0.046908656364088655
+    }
+  },
+  "2011-11-01": {
+    "popularity": {
+      "recall_at_10": 0.048155519953962715,
+      "ndcg_at_10": 0.13154052150179316,
+      "candidate_recall": 0.3103283704641585,
+      "evaluated_customers": 1226
+    },
+    "collaborative": {
+      "recall_at_10": 0.09468147376142334,
+      "ndcg_at_10": 0.20824401415372717,
+      "candidate_recall": 0.3103283704641585,
+      "evaluated_customers": 1226
+    },
+    "learning_to_rank": {
+      "recall_at_10": 0.1758848414528053,
+      "ndcg_at_10": 0.35008853951035734,
+      "candidate_recall": 0.3103283704641585,
+      "evaluated_customers": 1226
+    },
+    "cold_start_popularity": {
+      "customers": 438,
+      "recall_at_10": 0.044038740779914425
+    }
+  },
+  "selected": "learning_to_rank"
+}

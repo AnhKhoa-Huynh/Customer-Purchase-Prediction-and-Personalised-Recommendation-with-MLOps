@@ -1,0 +1,20 @@
+/* DOM integration check for the generated dashboard. npm install jsdom in a dev environment. */
+const {JSDOM,VirtualConsole}=require('jsdom'),fs=require('fs'),path=require('path'),assert=require('assert');
+const html=fs.readFileSync('docs/index.html','utf8'),errors=[];
+const vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
+const {window}=new JSDOM(html,{runScripts:'dangerously',virtualConsole:vc});
+const {document}=window;
+assert.equal(document.querySelectorAll('#kpis .card').length,3);
+assert.equal(document.querySelectorAll('#class tr').length,2);
+assert.equal(document.querySelectorAll('#reg tr').length,2);
+assert.equal(document.querySelectorAll('#rec tr').length,3);
+assert.equal(document.querySelectorAll('#benchmarkrows tr').length,3);
+const old=document.querySelector('#budgetrows').textContent;
+document.querySelector('#budget').value='500';
+document.querySelector('#budget').dispatchEvent(new window.Event('change'));
+assert.notEqual(old,document.querySelector('#budgetrows').textContent);
+const images=[...document.querySelectorAll('img')].map(e=>e.getAttribute('src'));
+for(const f of images)assert(fs.existsSync(path.join('docs',f)),f);
+assert.equal(errors.length,0,errors.join('\n'));
+fs.writeFileSync('artifacts/dashboard_dom_test.json',JSON.stringify({passed:true,mode:'jsdom execution of real dashboard JavaScript (not visual browser or human test)',budget_change_verified:true,all_chart_assets_exist:images,no_script_errors:true},null,2));
+console.log('DOM integration passed; budget selector updates real results; all chart assets present');

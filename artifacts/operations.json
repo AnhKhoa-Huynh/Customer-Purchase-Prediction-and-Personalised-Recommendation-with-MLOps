@@ -1,0 +1,338 @@
+{
+  "natural_replay": [
+    {
+      "cutoff": "2011-08-01",
+      "rows": 2771,
+      "metrics": {
+        "pr_auc": 0.5979203568023228,
+        "roc_auc": 0.775249572559037,
+        "brier": 0.1512963018358675
+      },
+      "psi": {
+        "recency": 0.026837487485086756,
+        "orders_30": 1.2052061449002105e-05,
+        "orders_90": 0.001955836282860568,
+        "orders_180": 0.0030167816933115515,
+        "spend_30": 0.001007470534006572,
+        "spend_90": 0.004148019767871995,
+        "spend_180": 0.005424670420936992,
+        "items_90": 0.004439021483905504,
+        "distinct_sku_90": 0.009913408194021242,
+        "avg_order_value": 0.008277227796448487,
+        "tenure": 0.006786468165660585,
+        "return_rate": 0.00399660675298306,
+        "uk": 0.0,
+        "last_order_dow": 0.007032231633929558
+      },
+      "threshold": 0.25,
+      "flagged": []
+    },
+    {
+      "cutoff": "2011-09-01",
+      "rows": 2772,
+      "metrics": {
+        "pr_auc": 0.6129363743236236,
+        "roc_auc": 0.7188681675521356,
+        "brier": 0.18927937033822645
+      },
+      "psi": {
+        "recency": 0.028018416214597733,
+        "orders_30": 0.00025536985589495135,
+        "orders_90": 0.0019199368382126823,
+        "orders_180": 0.002184737860842704,
+        "spend_30": 0.0009160889315288961,
+        "spend_90": 0.004123718197216001,
+        "spend_180": 0.007239573158760475,
+        "items_90": 0.005962720167263651,
+        "distinct_sku_90": 0.007826921261009508,
+        "avg_order_value": 0.011641133036337126,
+        "tenure": 0.005745382926054813,
+        "return_rate": 0.002694052973222764,
+        "uk": 0.0,
+        "last_order_dow": 0.005316043043288184
+      },
+      "threshold": 0.25,
+      "flagged": []
+    },
+    {
+      "cutoff": "2011-10-01",
+      "rows": 2925,
+      "metrics": {
+        "pr_auc": 0.5620087146008591,
+        "roc_auc": 0.7032964083892247,
+        "brier": 0.18674300383639933
+      },
+      "psi": {
+        "recency": 0.05195508630405248,
+        "orders_30": 0.039292041780964085,
+        "orders_90": 0.005038674733294119,
+        "orders_180": 0.002376803232209081,
+        "spend_30": 0.04058239535722236,
+        "spend_90": 0.004920183887307349,
+        "spend_180": 0.0019219464058222843,
+        "items_90": 0.012705492360008671,
+        "distinct_sku_90": 0.004285109269749147,
+        "avg_order_value": 0.0065006019356424125,
+        "tenure": 0.014207553592065478,
+        "return_rate": 0.0068066143139225935,
+        "uk": 0.0,
+        "last_order_dow": 0.008392045016985207
+      },
+      "threshold": 0.25,
+      "flagged": []
+    },
+    {
+      "cutoff": "2011-11-01",
+      "rows": 3194,
+      "metrics": {
+        "pr_auc": 0.6616295923901375,
+        "roc_auc": 0.7187344576851151,
+        "brier": 0.21241577198681103
+      },
+      "psi": {
+        "recency": 0.07872481422877188,
+        "orders_30": 0.03480651479390638,
+        "orders_90": 0.022015815617822707,
+        "orders_180": 0.0019021416430136774,
+        "spend_30": 0.03282417973199259,
+        "spend_90": 0.020045901939471544,
+        "spend_180": 0.0019087354456758022,
+        "items_90": 0.033806221239232846,
+        "distinct_sku_90": 0.020183750469019355,
+        "avg_order_value": 0.00787292971442457,
+        "tenure": 0.017584570378165527,
+        "return_rate": 0.0065400415469587855,
+        "uk": 0.0,
+        "last_order_dow": 0.0065794592373357415
+      },
+      "threshold": 0.25,
+      "flagged": []
+    }
+  ],
+  "incident": {
+    "description": "Top 20% of October customers by historical spend; controlled covariate shift on genuine rows",
+    "rows": 585,
+    "drift": {
+      "psi": {
+        "recency": 0.750196492961177,
+        "orders_30": 0.5902414142680242,
+        "orders_90": 0.9938927764594099,
+        "orders_180": 1.383561126227196,
+        "spend_30": 0.9859940275312842,
+        "spend_90": 2.0661302370235113,
+        "spend_180": 5.055216953216484,
+        "items_90": 1.7629570608419456,
+        "distinct_sku_90": 0.8739357249469466,
+        "avg_order_value": 1.091128030652103,
+        "tenure": 1.2744891679194472,
+        "return_rate": 0.16452298617305228,
+        "uk": 0.0,
+        "last_order_dow": 0.006484908538250509
+      },
+      "threshold": 0.25,
+      "flagged": [
+        "recency",
+        "orders_30",
+        "orders_90",
+        "orders_180",
+        "spend_30",
+        "spend_90",
+        "spend_180",
+        "items_90",
+        "distinct_sku_90",
+        "avg_order_value",
+        "tenure"
+      ]
+    },
+    "triggered": true,
+    "evidently_report_generated": true
+  },
+  "challenger": {
+    "gate": "2011-09-01",
+    "champion": {
+      "pr_auc": 0.6129363743236236,
+      "roc_auc": 0.7188681675521356,
+      "brier": 0.18927937033822645
+    },
+    "challenger": {
+      "pr_auc": 0.6131554275391772,
+      "roc_auc": 0.7180084986103495,
+      "brier": 0.19361491795703253
+    },
+    "decision": "retain_champion",
+    "champion_registry_version": 1,
+    "challenger_registry_version": 2,
+    "canary_version_tested": 2,
+    "rollback_verified": true,
+    "note": "Champion unchanged; canary alias only. No automatic production promotion without approval."
+  },
+  "campaigns": [
+    {
+      "budget_per_snapshot": 100,
+      "cost_per_contact": 0.5,
+      "strategy": "model",
+      "selected": 800,
+      "observed_purchase_rate": 0.83625,
+      "observed_gross_purchase_value": 1468111.1400000001,
+      "total_contact_cost": 400.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.0009081964552992448
+    },
+    {
+      "budget_per_snapshot": 100,
+      "cost_per_contact": 0.5,
+      "strategy": "random",
+      "selected": 800,
+      "observed_purchase_rate": 0.34125,
+      "observed_gross_purchase_value": 238518.41999999998,
+      "total_contact_cost": 400.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.005590064420740894
+    },
+    {
+      "budget_per_snapshot": 100,
+      "cost_per_contact": 0.5,
+      "strategy": "rfm",
+      "selected": 800,
+      "observed_purchase_rate": 0.7,
+      "observed_gross_purchase_value": 1401234.77,
+      "total_contact_cost": 400.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.0009515417129802834
+    },
+    {
+      "budget_per_snapshot": 250,
+      "cost_per_contact": 0.5,
+      "strategy": "model",
+      "selected": 2000,
+      "observed_purchase_rate": 0.641,
+      "observed_gross_purchase_value": 1872372.0699999998,
+      "total_contact_cost": 1000.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.0017802729418695794
+    },
+    {
+      "budget_per_snapshot": 250,
+      "cost_per_contact": 0.5,
+      "strategy": "random",
+      "selected": 2000,
+      "observed_purchase_rate": 0.3215,
+      "observed_gross_purchase_value": 451407.86,
+      "total_contact_cost": 1000.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.007384305034771291
+    },
+    {
+      "budget_per_snapshot": 250,
+      "cost_per_contact": 0.5,
+      "strategy": "rfm",
+      "selected": 2000,
+      "observed_purchase_rate": 0.5885,
+      "observed_gross_purchase_value": 1807223.77,
+      "total_contact_cost": 1000.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.0018444496960845827
+    },
+    {
+      "budget_per_snapshot": 500,
+      "cost_per_contact": 0.5,
+      "strategy": "model",
+      "selected": 4000,
+      "observed_purchase_rate": 0.459,
+      "observed_gross_purchase_value": 2157981.21,
+      "total_contact_cost": 2000.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.0030893070967317024
+    },
+    {
+      "budget_per_snapshot": 500,
+      "cost_per_contact": 0.5,
+      "strategy": "random",
+      "selected": 4000,
+      "observed_purchase_rate": 0.3115,
+      "observed_gross_purchase_value": 1044947.8800000001,
+      "total_contact_cost": 2000.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.0063799035284579616
+    },
+    {
+      "budget_per_snapshot": 500,
+      "cost_per_contact": 0.5,
+      "strategy": "rfm",
+      "selected": 4000,
+      "observed_purchase_rate": 0.48575,
+      "observed_gross_purchase_value": 2248471.59,
+      "total_contact_cost": 2000.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.0029649770521079466
+    },
+    {
+      "budget_per_snapshot": 1000,
+      "cost_per_contact": 0.5,
+      "strategy": "model",
+      "selected": 8000,
+      "observed_purchase_rate": 0.3615,
+      "observed_gross_purchase_value": 2684390.4510000004,
+      "total_contact_cost": 4000.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.004966987320479532
+    },
+    {
+      "budget_per_snapshot": 1000,
+      "cost_per_contact": 0.5,
+      "strategy": "random",
+      "selected": 8000,
+      "observed_purchase_rate": 0.31775,
+      "observed_gross_purchase_value": 2208736.86,
+      "total_contact_cost": 4000.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.006036632780843498
+    },
+    {
+      "budget_per_snapshot": 1000,
+      "cost_per_contact": 0.5,
+      "strategy": "rfm",
+      "selected": 8000,
+      "observed_purchase_rate": 0.387,
+      "observed_gross_purchase_value": 2821035.54,
+      "total_contact_cost": 4000.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.004726396794466947
+    }
+  ],
+  "sensitivity": [
+    {
+      "budget_per_snapshot": 250,
+      "cost_per_contact": 1.5,
+      "strategy": "model",
+      "selected": 664,
+      "observed_purchase_rate": 0.8509036144578314,
+      "observed_gross_purchase_value": 1393548.4,
+      "total_contact_cost": 996.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.00238240738534808
+    },
+    {
+      "budget_per_snapshot": 250,
+      "cost_per_contact": 1.5,
+      "strategy": "random",
+      "selected": 664,
+      "observed_purchase_rate": 0.2876506024096386,
+      "observed_gross_purchase_value": 221970.88,
+      "total_contact_cost": 996.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.014956916871258068
+    },
+    {
+      "budget_per_snapshot": 250,
+      "cost_per_contact": 1.5,
+      "strategy": "rfm",
+      "selected": 664,
+      "observed_purchase_rate": 0.7153614457831325,
+      "observed_gross_purchase_value": 1307920.4900000002,
+      "total_contact_cost": 996.0,
+      "scenario_break_even_incremental_fraction_at_30pct_margin": 0.0025383806014079645
+    }
+  ],
+  "limitations": "Offline historical selection, not randomized campaigns; gross purchases exclude cancellations/zero-priced lines. Financial scenarios assume 30% margin and require causal lift, which is unknown.",
+  "segments": {
+    "Other countries": {
+      "rows": 1124,
+      "pr_auc": 0.6069321090715958,
+      "roc_auc": 0.6967427323927637,
+      "brier": 0.19385408062039672
+    },
+    "UK": {
+      "rows": 10538,
+      "pr_auc": 0.6084807675269526,
+      "roc_auc": 0.7297337396760505,
+      "brier": 0.18511214104144702
+    }
+  }
+}

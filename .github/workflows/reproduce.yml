@@ -1,0 +1,26 @@
+name: Reproduce historical ML experiment
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: mkdir -p artifacts data && make all
+      - run: make test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reproducible-aggregate-results
+          path: |
+            artifacts/*.json
+            docs/figures/
+            docs/index.html
+            docs/summary.json

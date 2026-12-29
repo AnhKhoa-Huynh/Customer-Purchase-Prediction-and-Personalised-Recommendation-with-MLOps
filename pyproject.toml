@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "retailiq"
+version = "1.0.0"
+description = "Customer purchase prediction and personalised recommendation with end-to-end MLOps"
+requires-python = ">=3.11,<3.13"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

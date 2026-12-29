@@ -1,0 +1,98 @@
+{
+  "protocol": {
+    "horizon_days": 30,
+    "train_cutoffs": [
+      "2010-06-01",
+      "2011-03-01"
+    ],
+    "validation_cutoffs": [
+      "2011-05-01",
+      "2011-06-01"
+    ],
+    "test_cutoffs": [
+      "2011-08-01",
+      "2011-11-01"
+    ],
+    "rows": {
+      "train": 30800,
+      "validation": 5708,
+      "test": 11662
+    },
+    "seed": 42
+  },
+  "classification": {
+    "logistic": {
+      "validation": {
+        "pr_auc": 0.5749993574286698,
+        "roc_auc": 0.738950034616621,
+        "brier": 0.165353306513416
+      },
+      "test": {
+        "pr_auc": 0.5924996031466279,
+        "roc_auc": 0.714920944888595,
+        "brier": 0.18987155629239286
+      }
+    },
+    "lightgbm": {
+      "validation": {
+        "pr_auc": 0.5980077761551197,
+        "roc_auc": 0.7493010996958683,
+        "brier": 0.1608045495127323
+      },
+      "test": {
+        "pr_auc": 0.6081473627991658,
+        "roc_auc": 0.7267435221348114,
+        "brier": 0.18595470150163737
+      }
+    },
+    "selected": "lightgbm",
+    "test_pr_auc_customer_bootstrap_95": [
+      0.5810488381264256,
+      0.6268980526335236
+    ],
+    "ablation_remove_spend_val": {
+      "pr_auc": 0.5953016661194204,
+      "roc_auc": 0.747287926835299,
+      "brier": 0.16094000602834563
+    }
+  },
+  "regression": {
+    "historic_30day_rate": {
+      "validation": {
+        "mae": 198.78967092968932,
+        "rmse": 732.5969580688396
+      },
+      "test": {
+        "mae": 254.97312998056364,
+        "rmse": 1102.0845296906425
+      }
+    },
+    "lightgbm_log1p": {
+      "validation": {
+        "mae": 155.45029470659887,
+        "rmse": 849.8203367646605
+      },
+      "test": {
+        "mae": 225.4010852413704,
+        "rmse": 1310.1453680927498
+      }
+    },
+    "selected": "lightgbm_log1p"
+  },
+  "explainability": {
+    "method": "TreeSHAP",
+    "sample": 300,
+    "mean_absolute": {
+      "avg_order_value": 0.018979765172950695,
+      "spend_30": 0.027949245578813422,
+      "spend_90": 0.029769735073681004,
+      "distinct_sku_90": 0.03472631119102119,
+      "items_90": 0.03985240695931342,
+      "return_rate": 0.04384414811581591,
+      "recency": 0.09245940125691723,
+      "spend_180": 0.14468618296909114,
+      "tenure": 0.22784884309817263,
+      "orders_180": 0.3836604302349719
+    }
+  }
+}

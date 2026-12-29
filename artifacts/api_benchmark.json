@@ -1,0 +1,48 @@
+{
+  "environment": "local CPU, loopback HTTP, one uvicorn process, synthetic feature fixtures; warm model cache",
+  "load": [
+    {
+      "server_rss_mib_after_batch": 219.97265625,
+      "concurrency": 1,
+      "requests": 80,
+      "success": 80,
+      "errors": 0,
+      "requests_per_second": 24.0441106473502,
+      "p50_ms": 37.12346999998317,
+      "p95_ms": 66.19684335000782
+    },
+    {
+      "server_rss_mib_after_batch": 222.87890625,
+      "concurrency": 4,
+      "requests": 80,
+      "success": 80,
+      "errors": 0,
+      "requests_per_second": 36.38929963601382,
+      "p50_ms": 88.96346649999032,
+      "p95_ms": 226.1298403999432
+    },
+    {
+      "server_rss_mib_after_batch": 226.36328125,
+      "concurrency": 8,
+      "requests": 80,
+      "success": 80,
+      "errors": 0,
+      "requests_per_second": 28.345973997802634,
+      "p50_ms": 227.87592949998725,
+      "p95_ms": 569.786424900053
+    }
+  ],
+  "batch_32": {
+    "status": 200,
+    "milliseconds": 69.16637299991635,
+    "predictions": 32
+  },
+  "unauthenticated_status": 401,
+  "malformed_status": 422,
+  "prometheus_metric_present": true,
+  "example_inference": {
+    "purchase_probability": 0.30403682662155374,
+    "expected_gross_spend": 1.491343416134242,
+    "model_version": "v1"
+  }
+}
