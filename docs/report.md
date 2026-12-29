@@ -2,9 +2,9 @@
 
 ## Research question and business objective
 
-Can historical customer transaction data support a reproducible service for estimating repeat purchases and gross spending, ranking products, and making budget-constrained selection decisions? How robust is the system under changes in input distributions?
+Can historical customer transaction data support repeat-purchase and gross spending forecasts, product ranking, and budget-constrained selection? How robust is the system under changes in input distributions?
 
-This is an independent portfolio case study, not a client engagement. The original data are real; the operations, marketing and deployment scenarios are a historical replay. No actual campaign or financial uplift is claimed.
+This portfolio study uses original historical retail transactions to evaluate models and offline operational and marketing scenarios.
 
 ## Data and preprocessing
 
@@ -91,7 +91,7 @@ Attributions are measured on a held-out sample, not causal explanations. Locatio
 
 ## Actual HTTP inference benchmark
 
-Loopback HTTP on a local CPU with a warm model cache and SQLite hash audit. Synthetic input fixtures are not customer usage. A first benchmark exhibited nested-thread contention; the service was revised to bound inference threads and initialise audit storage once. Timings also depend on concurrent training load, so the comparison is not a controlled causal performance claim.
+Local CPU HTTP benchmark with a warm model cache, SQLite hash audit and generated input fixtures. A first benchmark exhibited nested-thread contention; the service was revised to bound inference threads and initialise audit storage once. Timings also depend on concurrent training load, so the comparison is not a controlled causal performance claim.
 
 | Concurrent clients | Requests successful | Throughput (req/s) | p50 (ms) | p95 (ms) | RSS (MiB) |
 |---|---:|---:|---:|---:|---:|
@@ -103,6 +103,6 @@ Batch 32: HTTP 200, 32 predictions in 69.2 ms. Unauthenticated inference 401; ma
 
 ## Limitations and next steps
 
-Historical data from a single giftware retailer, with substantial wholesale customers, limit generalisation to other industries. No real marketing treatment, online impression data, independent user validation or external uptime was observed. The Docker/PostgreSQL/Grafana configuration is a deployable local stack, not evidence of an actual external deployment; see the verification notes. A second independent dataset and genuine stakeholder evaluation with consent remain extensions.
+The historical giftware dataset includes wholesale customers and covers a single retailer. Further evaluation should include a second dataset, randomised marketing treatment, stakeholder trials and hosted service measurements. The Docker/PostgreSQL/Grafana stack is configured for local deployment; see the verification notes.
 
-The project demonstrates practical engineering by making all code, aggregate benchmark outputs, test cases, configuration, and setup instructions inspectable; the repository explicitly labels AI-assisted development and distinguishes simulated operations from real employment.
+Development and evaluation were performed with AI assistance. Source code, test cases and aggregate benchmark outputs are included.

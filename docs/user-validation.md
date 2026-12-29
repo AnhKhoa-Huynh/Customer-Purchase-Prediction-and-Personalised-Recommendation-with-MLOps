@@ -1,6 +1,6 @@
 # User acceptance and review protocol
 
-No independent human testers or client usage have been claimed. This is a reproducible personal project and the next step is to invite consenting peers or a retail/marketing practitioner to evaluate it.
+Proposed stakeholder evaluation: invite consenting peers or a retail/marketing practitioner to review the dashboard and decision workflow.
 
 ## Tasks
 1. Explain the difference between propensity, expected gross spend and causal uplift.

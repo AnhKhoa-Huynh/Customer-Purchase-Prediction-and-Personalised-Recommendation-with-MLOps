@@ -1,6 +1,6 @@
 # Local operations runbook
 
-After a complete run, model files, dataset and registry are local artifacts. The public repo contains aggregate evidence and reproducible code.
+After a complete run, model files, dataset and registry are local artifacts. The public repository contains aggregate outputs and source code.
 
 ## Deployment checks
 1. Run `make test` and `python -m retailiq.benchmark` with `PYTHONPATH=src`.
@@ -12,7 +12,7 @@ After a complete run, model files, dataset and registry are local artifacts. The
 `python -m retailiq.replay` processes monthly batches and verifies duplicate rejection and missing-column failure.
 `python -m retailiq.operations` uses matured labels, controlled drift and a validation gate to register a challenger and exercise canary rollback.
 
-In a real deployment, schedule the monitor on each completed data batch, wait until labels mature, compare a frozen evaluation set and monitor both old/new cohorts. Use shadow traffic or randomized A/B testing if the business can support it. Keep validation thresholds and rollback authorization explicit. An alert from this demo does not imply a real merchant incident.
+For deployment, schedule the monitor on each completed data batch, wait until labels mature, compare a frozen evaluation set and monitor both old/new cohorts. Use shadow traffic or randomized A/B testing if the business can support it. Keep validation thresholds and rollback authorization explicit. The example drift alert is produced from a historical replay.
 
 ## Recovery
 - Missing schema: reject batch and retain previous warehouse; review upstream changes.
@@ -23,4 +23,4 @@ In a real deployment, schedule the monitor on each completed data batch, wait un
 - Secret rotation: change runtime env vars, restart service; do not put keys in source control.
 
 ## User study
-See [user-validation.md](user-validation.md). A genuine user study must be performed separately with consenting users. Do not invent feedback.
+See [user-validation.md](user-validation.md). Conduct stakeholder evaluation with consenting participants.

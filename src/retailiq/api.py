@@ -61,7 +61,7 @@ class Features(BaseModel):
         return self
 class Batch(BaseModel):
     customers:list[Features]=Field(min_length=1,max_length=256)
-app=FastAPI(title="RetailIQ Customer Intelligence",version="1.0.0")
+app=FastAPI(title="Customer Purchase Prediction and Personalised Recommendation",version="1.0.0")
 app.mount("/figures",StaticFiles(directory=ROOT/"docs/figures",check_dir=False),name="figures")
 @app.middleware("http")
 async def observe(request:Request,call_next):
@@ -84,7 +84,7 @@ def metrics():return Response(generate_latest(),media_type=CONTENT_TYPE_LATEST)
 @app.get("/",response_class=HTMLResponse)
 def index():
     p=ROOT/"docs/index.html"
-    return p.read_text() if p.exists() else "<h1>RetailIQ</h1><a href='/docs'>API documentation</a>"
+    return p.read_text() if p.exists() else "<h1>Customer Purchase Prediction and Personalised Recommendation</h1><a href='/docs'>API documentation</a>"
 def score(rows):
     st=time.perf_counter()
     try:

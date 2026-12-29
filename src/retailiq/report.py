@@ -1,4 +1,4 @@
-"""Generate reproducible figures and a standalone interactive portfolio demo."""
+"""Generate experimental figures and a standalone interactive dashboard."""
 from pathlib import Path
 import json, html
 import numpy as np, pandas as pd, matplotlib.pyplot as plt, joblib

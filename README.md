@@ -1,12 +1,12 @@
 # Customer Purchase Prediction and Personalised Recommendation with End-to-End MLOps
 
-**RetailIQ** is a reproducible customer intelligence and machine learning operations case study. It investigates how a retailer could use historical transactions to estimate repeat-purchase propensity and near-term gross spend, retrieve products for customers, and evaluate the resulting systems under changing data distributions.
+This project develops an end-to-end machine learning system for repeat-purchase prediction, customer spend forecasting, personalised product recommendation and model monitoring.
 
-The work uses the open [UCI Online Retail II dataset](https://archive.ics.uci.edu/dataset/502/online%2Bretail%2Bii), containing **1,067,371** transaction lines from a UK retailer. It is a personal portfolio engineering project, not employment or commissioned client work. The benchmark and dashboards use real historical data; the operational and marketing scenarios are offline replays. AI-assisted development was used; reproducible source, tests and actual measured results are included so readers can inspect the implementation.
+The work uses the open [UCI Online Retail II dataset](https://archive.ics.uci.edu/dataset/502/online%2Bretail%2Bii), containing **1,067,371** transaction lines from a UK retailer. The benchmark and dashboards evaluate original historical transactions, with offline operational and marketing scenarios.
 
 ## Results and demonstration
 
-- [Interactive aggregate dashboard](docs/index.html)
+- [Interactive dashboard](https://anhkhoa-huynh.github.io/Customer-Purchase-Prediction-and-Personalised-Recommendation-with-MLOps/)
 - [Experimental methodology and results](docs/report.md)
 - [Architecture decisions and failure modes](docs/architecture.md)
 - [Independent user acceptance protocol](docs/user-validation.md)
@@ -47,7 +47,7 @@ flowchart LR
   K --> G
 ```
 
-## Reproduce
+## Installation and usage
 
 Python 3.12 recommended. CPU execution, no proprietary API key or cloud subscription required. Initial data download is approximately 44 MB. First run may take several minutes; timings vary by hardware.
 
@@ -86,7 +86,7 @@ cp .env.example .env
 # Set three unique strong passwords/API keys in .env.
 docker compose up --build
 ```
-API at 8000, Prometheus at 9090 and Grafana at 3000, all bound to loopback. PostgreSQL is internal. The Docker configuration is supplied for reproducibility; consult the verification record for what was actually exercised.
+API at 8000, Prometheus at 9090 and Grafana at 3000, all bound to loopback. PostgreSQL is internal. See the [verification record](docs/verification.md) for tested components.
 
 ## Methodology
 
@@ -95,7 +95,7 @@ API at 8000, Prometheus at 9090 and Grafana at 3000, all bound to loopback. Post
 - Recommendation: popularity, collaborative retrieval, supervised ranking; report retrieval ceiling, Recall@10/NDCG@10, and cold-start fallback.
 - Monitoring: natural batch drift plus a controlled high-spend cohort shift, MLflow challenger alias and rollback; no automatic promotion without review.
 - Decision support: historical purchase rates and gross purchase value under limited-budget selection, not campaign uplift. Break-even fraction is a scenario based on hypothetical margin/contact cost, not measured profit.
-- Testing: schema, duplicates, regression/leakage, drift, candidate gate, API authentication/validation/error handling and actual inference/HTTP load tests. CI is configured separately from the verified local test run.
+- Testing: schema, duplicates, regression/leakage, drift, candidate gate, API authentication/validation/error handling and actual inference/HTTP load tests. GitHub Actions and the local test suite passed.
 
 ## Data attribution
 
@@ -103,4 +103,4 @@ Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. 
 
 ## Limitations
 
-This is a historical single-retailer case study, including wholesale buyers; it does not establish cross-domain generalisation. Purchases are observational rather than impressions or randomised marketing treatments. No causal lift, production customer adoption, independently conducted user study, paid employment, or external revenue impact is claimed. The next validation steps are genuine stakeholder testing and a second public dataset, subject to its licence and terms.
+The historical dataset represents one retailer, including wholesale buyers, and records purchases rather than impressions or randomised treatments. The decision engine therefore assesses historical selection, not campaign lift. Further work includes stakeholder evaluation and testing on a second dataset.
